@@ -103,9 +103,11 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-
 
 <script>
 {
-const TAX = /*__TAXONOMY__*/null;
-const MARKETS = (/*__MARKETS__*/null).markets;
-const DATA_LABEL = /*__DATA_LABEL__*/"";
+// Static build: build.py bakes data in here. Platform build: left null, so the page talks to the API.
+let TAX = /*__TAXONOMY__*/null;
+const MARKETS = (/*__MARKETS__*/null)?.markets ?? null;
+let DATA_LABEL = /*__DATA_LABEL__*/"";
+const API = TAX ? null : (window.MM_API || "/api");
 
 const CITIES = [["Anywhere in Germany",null],["Berlin",[52.52,13.405]],["Hamburg",[53.551,9.994]],["München",[48.137,11.575]],
   ["Köln",[50.938,6.96]],["Frankfurt am Main",[50.11,8.682]],["Stuttgart",[48.776,9.183]],["Düsseldorf",[51.227,6.773]],
@@ -125,7 +127,7 @@ const G = {
 };
 
 // --- state ---
-const cards = TAX.cards;
+let cards = [];
 let answers = {}, idx = 0, history = [];
 
 // --- matching algorithm (scores are computed, never invented) ---
@@ -197,13 +199,23 @@ function bindDrag(el){
 }
 
 // --- results ---
-function showResults(){
-  $("deckView").hidden = true; $("resView").hidden = false; $("prog").style.width = "100%";
-  const home = CITIES[$("home").selectedIndex][1], radius = +$("radius").value;
-  const rows = MARKETS.map(m => ({m, s: score(m), d: home ? km(home,[m.lat,m.lon]) : null}))
+async function getRows(home, radius){
+  if (!API) return MARKETS.map(m => ({m, s: score(m), d: home ? km(home,[m.lat,m.lon]) : null}))
     .filter(r => r.d === null || r.d <= radius)
     .sort((a,b) => b.s.pct - a.s.pct || b.s.conf - a.s.conf || (a.d??0) - (b.d??0))
     .slice(0, 10);
+  const r = await fetch(`${API}/match`, {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({answers, home: home ? {lat: home[0], lon: home[1]} : null, radius_km: home ? radius : null, limit: 10})});
+  if (!r.ok) throw new Error(`API ${r.status}`);
+  return (await r.json()).results.map(x => ({m: x.market, d: x.distance_km,
+    s: {pct: x.score, conf: x.confidence, good: x.matched, unk: x.unknown, warn: x.warnings}}));
+}
+async function showResults(){
+  $("deckView").hidden = true; $("resView").hidden = false; $("prog").style.width = "100%";
+  const home = CITIES[$("home").selectedIndex][1], radius = +$("radius").value;
+  let rows;
+  try { rows = await getRows(home, radius); }
+  catch (e) { $("results").innerHTML = `<div class="empty">Couldn't reach the MarketMatch API. Please try again in a moment.</div>`; return; }
   $("results").innerHTML = rows.length ? rows.map(({m,s,d}) => `
     <article class="res">
       <div><h4>${esc(m.name)}</h4><div class="sub">${esc(m.city)}${m.state?", "+esc(m.state):""}${d!==null?` · ${Math.round(d)} km away`:""}</div>
@@ -234,7 +246,23 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") answer("no"); else if (e.key === "ArrowRight") answer("yes");
   else if (e.key === "ArrowDown"){ e.preventDefault(); answer("maybe"); }
 });
-renderDeck();
+async function start(){
+  if (API) {
+    try {
+      const r = await fetch(`${API}/cards`);
+      if (!r.ok) throw new Error(`API ${r.status}`);
+      const b = await r.json();
+      TAX = {tags: b.tags, cards: b.cards};
+      DATA_LABEL = "Live data from the MarketMatch API.";
+    } catch (e) {
+      $("stage").innerHTML = `<div class="empty">Couldn't load the cards from the MarketMatch API.</div>`;
+      return;
+    }
+  }
+  cards = TAX.cards;
+  renderDeck();
+}
+start();
 }
 </script>
 </body>
