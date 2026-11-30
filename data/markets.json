@@ -1,0 +1,1188 @@
+{
+  "_doc": "MarketMatch market data, researched 30 Nov 2026. Tags: true = sources say it has it, false = sources say it doesn't, missing = unknown. 'hours' marked 2025 are last year's and may differ.",
+  "markets": [
+    {
+      "id": "nuernberg-christkindlesmarkt",
+      "name": "Nürnberger Christkindlesmarkt",
+      "city": "Nürnberg",
+      "state": "Bayern",
+      "lat": 49.4539,
+      "lon": 11.0773,
+      "dates_2026": "27 Nov – 24 Dec 2026",
+      "hours": null,
+      "blurb": "Germany's most famous market on the Hauptmarkt, opened by the Christkind; Lebkuchen, Bratwurst and a covered ice rink at the Kinderweihnacht.",
+      "tags": {
+        "historic_square": true,
+        "gluehwein": true,
+        "regional_food": true,
+        "sweet_treats": true,
+        "vegan_options": true,
+        "handcrafts": true,
+        "kids_rides": true,
+        "ice_skating": true,
+        "live_music": true,
+        "special_event": true,
+        "nativity": true,
+        "big_city": true,
+        "big_crowds": true,
+        "small_cosy": false,
+        "entry_fee": false
+      },
+      "website": "https://www.christkindlesmarkt.de/",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.christkindlesmarkt.de/"
+      ]
+    },
+    {
+      "id": "dresden-striezelmarkt",
+      "name": "Dresdner Striezelmarkt",
+      "city": "Dresden",
+      "state": "Sachsen",
+      "lat": 51.0496,
+      "lon": 13.738,
+      "dates_2026": "25 Nov – 24 Dec 2026",
+      "hours": null,
+      "blurb": "Germany's oldest market on the Altmarkt: historic Ferris wheel, giant pyramid, XXL nativity, Stollenfest on 5 Dec.",
+      "tags": {
+        "historic_square": true,
+        "gluehwein": true,
+        "regional_food": true,
+        "sweet_treats": true,
+        "handcrafts": true,
+        "woodcraft": true,
+        "ferris_wheel": true,
+        "nativity": true,
+        "kids_rides": true,
+        "workshops": true,
+        "live_music": true,
+        "special_event": true,
+        "big_city": true,
+        "big_crowds": true,
+        "small_cosy": false
+      },
+      "website": "https://striezelmarkt.dresden.de",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://striezelmarkt.dresden.de"
+      ]
+    },
+    {
+      "id": "koeln-dom",
+      "name": "Weihnachtsmarkt am Kölner Dom",
+      "city": "Köln",
+      "state": "Nordrhein-Westfalen",
+      "lat": 50.9413,
+      "lon": 6.9583,
+      "dates_2026": "16 Nov – 23 Dec 2026",
+      "hours": "2025: Sun–Wed 11–21, Thu–Fri 11–22, Sat 10–22",
+      "blurb": "The 'Markt der Herzen' on Roncalliplatz beside the cathedral, with a huge light canopy and big stage; Cologne's busiest market.",
+      "tags": {
+        "cathedral_setting": true,
+        "lights": true,
+        "live_music": true,
+        "regional_food": true,
+        "handcrafts": true,
+        "gluehwein": true,
+        "big_city": true,
+        "big_crowds": true,
+        "small_cosy": false,
+        "entry_fee": false
+      },
+      "website": null,
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.festivalsindeutschland.de/festival/weihnachtsmarkt-koelner-dom",
+        "https://www.koeln.de/weihnachten/weihnachtsmaerkte-koeln/weihnachtsmarkt-am-koelner-dom/"
+      ]
+    },
+    {
+      "id": "koeln-heinzels",
+      "name": "Heinzels Wintermärchen",
+      "city": "Köln",
+      "state": "Nordrhein-Westfalen",
+      "lat": 50.937,
+      "lon": 6.9597,
+      "dates_2026": "23 Nov 2026 – early Jan 2027",
+      "hours": null,
+      "blurb": "Old-town market on Alter Markt and Heumarkt themed on Cologne's Heinzelmännchen; the largest market area in Cologne.",
+      "tags": {
+        "historic_square": true,
+        "ice_skating": true,
+        "kids_rides": true,
+        "gluehwein": true,
+        "big_city": true,
+        "big_crowds": true,
+        "small_cosy": false
+      },
+      "website": null,
+      "note": "End date differs between sources (3 or 10 Jan 2027).",
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.koeln.de/weihnachten/weihnachtsmaerkte-koeln/weihnachtsmarkt-altstadt/",
+        "https://www.koeln.de/weihnachten/weihnachtsmaerkte-koeln"
+      ]
+    },
+    {
+      "id": "aachen",
+      "name": "Aachener Weihnachtsmarkt",
+      "city": "Aachen",
+      "state": "Nordrhein-Westfalen",
+      "lat": 50.7756,
+      "lon": 6.0838,
+      "dates_2026": "20 Nov – 23 Dec 2026",
+      "hours": "2025: daily 11–21",
+      "blurb": "53rd edition around the UNESCO cathedral and Gothic town hall; the place for Aachener Printen.",
+      "tags": {
+        "cathedral_setting": true,
+        "historic_square": true,
+        "regional_food": true,
+        "sweet_treats": true,
+        "gluehwein": true,
+        "workshops": true,
+        "big_crowds": true,
+        "entry_fee": false
+      },
+      "website": null,
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.festivalsindeutschland.de/festival/aachener-weihnachtsmarkt",
+        "https://regional.bahn.de/regionen/nrw/ausflugstipps/events/weihnachtsmaerkte-uebersicht/aachen_weihnachtsmarkt"
+      ]
+    },
+    {
+      "id": "muenchen-marienplatz",
+      "name": "Münchner Christkindlmarkt",
+      "city": "München",
+      "state": "Bayern",
+      "lat": 48.1372,
+      "lon": 11.5755,
+      "dates_2026": "20 Nov – 24 Dec 2026 (closed 22 Nov)",
+      "hours": "Mon–Sat 10–21, Sun 10–20, 24 Dec 10–14",
+      "blurb": "137 stalls on Marienplatz and Rindermarkt, Kripperlmarkt for nativity figures, Krampus run on 13 Dec and a kids' workshop.",
+      "tags": {
+        "historic_square": true,
+        "nativity": true,
+        "handcrafts": true,
+        "woodcraft": true,
+        "gluehwein": true,
+        "vegan_options": true,
+        "workshops": true,
+        "live_music": true,
+        "special_event": true,
+        "big_city": true,
+        "big_crowds": true,
+        "small_cosy": false
+      },
+      "website": "https://www.muenchen.de/veranstaltungen/muenchner-christkindlmarkt-marienplatz",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.muenchen.de/int/en/events/christmas-market/kripperlmarkt.html",
+        "https://www.muenchen.de/veranstaltungen/muenchner-christkindlmarkt-marienplatz"
+      ]
+    },
+    {
+      "id": "muenchen-tollwood",
+      "name": "Tollwood Winterfestival",
+      "city": "München",
+      "state": "Bayern",
+      "lat": 48.1312,
+      "lon": 11.549,
+      "dates_2026": "24 Nov – 23 Dec 2026",
+      "hours": "Mon 14–22:30, Tue–Fri 14–23:30, Sat 11–23:30, Sun 11–22:30",
+      "blurb": "Alternative market on the Theresienwiese: organic world food, fair-trade crafts and circus shows in the Grand Chapiteau.",
+      "tags": {
+        "alternative": true,
+        "vegan_options": true,
+        "handcrafts": true,
+        "design_gifts": true,
+        "live_music": true,
+        "special_event": true,
+        "big_city": true,
+        "entry_fee": false,
+        "small_cosy": false
+      },
+      "website": "https://www.tollwood.de",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.muenchen.de/veranstaltungen/tollwood-winterfestival-2026",
+        "https://muenchen.mitvergnuegen.com/2026/weihnachtsmaerkte-muenchen/"
+      ]
+    },
+    {
+      "id": "muenchen-pink-christmas",
+      "name": "Pink Christmas",
+      "city": "München",
+      "state": "Bayern",
+      "lat": 48.1336,
+      "lon": 11.5677,
+      "dates_2026": "20 Nov – 20 Dec 2026",
+      "hours": null,
+      "blurb": "Munich's queer Christmas market on Stephansplatz since 2005, with nightly stage shows and a Prosecco bar.",
+      "tags": {
+        "alternative": true,
+        "live_music": true,
+        "gluehwein": true,
+        "small_cosy": true,
+        "big_city": true
+      },
+      "website": "https://www.pink-christmas.de",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.munich.travel/en/pois/markets-festivals/pink-christmas",
+        "https://www.travelgay.com/event/pink-christmas-munich-2026"
+      ]
+    },
+    {
+      "id": "leipzig",
+      "name": "Leipziger Weihnachtsmarkt",
+      "city": "Leipzig",
+      "state": "Sachsen",
+      "lat": 51.3404,
+      "lon": 12.3747,
+      "dates_2026": "24 Nov – 23 Dec 2026",
+      "hours": "Daily 11–21, Fri–Sat until 22",
+      "blurb": "About 300 stalls across the old town since 1458: Finnish village, Thomanerchor concerts, historic carousel and Pulsnitz gingerbread.",
+      "tags": {
+        "historic_square": true,
+        "gluehwein": true,
+        "sweet_treats": true,
+        "regional_food": true,
+        "handcrafts": true,
+        "woodcraft": true,
+        "kids_rides": true,
+        "live_music": true,
+        "big_city": true,
+        "big_crowds": true,
+        "small_cosy": false
+      },
+      "website": "https://www.leipzig.de/weihnachtsmarkt",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.leipzig.travel/fileadmin/Mediendatenbank/4_B2B/2_Medien/2_Pressemitteilungen/26-010-Leipziger-Weihnachtsmarkt-2026-leipzig-travel.pdf",
+        "https://www.festivalsindeutschland.de/festival/leipziger-weihnachtsmarkt"
+      ]
+    },
+    {
+      "id": "erfurt",
+      "name": "Erfurter Weihnachtsmarkt",
+      "city": "Erfurt",
+      "state": "Thüringen",
+      "lat": 50.9769,
+      "lon": 11.0239,
+      "dates_2026": "24 Nov – 22 Dec 2026",
+      "hours": null,
+      "blurb": "176th edition on the Domplatz below the cathedral steps, with a large pyramid and a near life-size carved nativity.",
+      "tags": {
+        "cathedral_setting": true,
+        "historic_square": true,
+        "lights": true,
+        "nativity": true,
+        "woodcraft": true,
+        "handcrafts": true,
+        "regional_food": true,
+        "gluehwein": true,
+        "big_crowds": true
+      },
+      "website": "https://weihnachtsmarkt.erfurt.de",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.erfurt-tourismus.de/fileadmin/tourismus/download/broschueren_flyer/ERFURTmagazin/ERFURTmagazin_April_2026.pdf",
+        "https://www.festivalsindeutschland.de/festival/erfurter-weihnachtsmarkt"
+      ]
+    },
+    {
+      "id": "bremen",
+      "name": "Bremer Weihnachtsmarkt",
+      "city": "Bremen",
+      "state": "Bremen",
+      "lat": 53.0758,
+      "lon": 8.8072,
+      "dates_2026": "23 Nov – 23 Dec 2026",
+      "hours": "2025: Sun–Thu 11–20:30, Fri–Sat 10–21:30",
+      "blurb": "170+ stalls and carousels between the UNESCO town hall, Roland statue and cathedral.",
+      "tags": {
+        "historic_square": true,
+        "cathedral_setting": true,
+        "gluehwein": true,
+        "handcrafts": true,
+        "kids_rides": true,
+        "big_city": true,
+        "big_crowds": true,
+        "entry_fee": false
+      },
+      "website": null,
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.festivalsindeutschland.de/festival/bremer-weihnachtsmarkt",
+        "https://www.reiseuhu.de/blog/bremen-weihnachtsmaerkte/"
+      ]
+    },
+    {
+      "id": "bremen-schlachte",
+      "name": "Schlachte-Zauber",
+      "city": "Bremen",
+      "state": "Bremen",
+      "lat": 53.0758,
+      "lon": 8.8044,
+      "dates_2026": "23 Nov – 23 Dec 2026",
+      "hours": "2025: Sun–Thu 11–20:30, Fri–Sat 11–21",
+      "blurb": "Historic, maritime winter market on the Weser promenade; opens with fireworks over the river.",
+      "tags": {
+        "waterside": true,
+        "medieval": true,
+        "gluehwein": true,
+        "special_event": true,
+        "big_city": true,
+        "entry_fee": false
+      },
+      "website": null,
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.festivalsindeutschland.de/festival/schlachte-zauber-bremen"
+      ]
+    },
+    {
+      "id": "hamburg-rathausmarkt",
+      "name": "Historischer Weihnachtsmarkt Rathausmarkt",
+      "city": "Hamburg",
+      "state": "Hamburg",
+      "lat": 53.5503,
+      "lon": 9.9925,
+      "dates_2026": "23 Nov – 23 Dec 2026",
+      "hours": "Daily 11–21",
+      "blurb": "Roncalli's market in front of the town hall: craft alley, vintage carousel and a flying Santa at 16, 18 and 20 h.",
+      "tags": {
+        "historic_square": true,
+        "special_event": true,
+        "handcrafts": true,
+        "kids_rides": true,
+        "lights": true,
+        "big_city": true,
+        "big_crowds": true,
+        "entry_fee": false,
+        "small_cosy": false
+      },
+      "website": null,
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.hamburg.de/tourismus/weihnachten-hamburg/weihnachtsmarkt-hamburg/weihnachtsmarkt-rathausmarkt-301092",
+        "https://pixidia.com/?p=92051"
+      ]
+    },
+    {
+      "id": "hamburg-santa-pauli",
+      "name": "Santa Pauli",
+      "city": "Hamburg",
+      "state": "Hamburg",
+      "lat": 53.5495,
+      "lon": 9.9643,
+      "dates_2026": "Mid Nov – 23 Dec 2026 (see website)",
+      "hours": null,
+      "blurb": "Hamburg's cheeky Reeperbahn market: live music stage, shows and Kiez nightlife flair (adults-oriented).",
+      "tags": {
+        "alternative": true,
+        "live_music": true,
+        "gluehwein": true,
+        "big_city": true,
+        "entry_fee": false
+      },
+      "website": "https://spielbudenplatz.eu/erleben/events/santa-pauli-hamburgs-geilster-weihnachtsmarkt",
+      "note": null,
+      "status": "2026 dates from organiser page",
+      "sources": [
+        "https://spielbudenplatz.eu/erleben/events/santa-pauli-hamburgs-geilster-weihnachtsmarkt"
+      ]
+    },
+    {
+      "id": "berlin-charlottenburg",
+      "name": "Weihnachtsmarkt am Schloss Charlottenburg",
+      "city": "Berlin",
+      "state": "Berlin",
+      "lat": 52.5208,
+      "lon": 13.2957,
+      "dates_2026": "23 Nov – 27 Dec 2026 (closed 24 Dec)",
+      "hours": "Mon–Thu 13–22, Fri–Sun 12–22",
+      "blurb": "Stalls before the illuminated baroque palace with crafts, wooden toys, a market orchestra and heated tents.",
+      "tags": {
+        "castle_setting": true,
+        "lights": true,
+        "handcrafts": true,
+        "woodcraft": true,
+        "live_music": true,
+        "big_city": true,
+        "entry_fee": false,
+        "small_cosy": false
+      },
+      "website": "https://www.schloss-weihnachtsmarkt.de",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.berliner-zeitung.de/article/berlin-weihnachtsmaerkte-advent-2026-10609827",
+        "https://www.visitberlin.de/de/weihnachtsmaerkte-berlin/bezirk/charlottenburg-wilmersdorf"
+      ]
+    },
+    {
+      "id": "berlin-gendarmenmarkt",
+      "name": "WeihnachtsZauber Gendarmenmarkt",
+      "city": "Berlin",
+      "state": "Berlin",
+      "lat": 52.5138,
+      "lon": 13.3927,
+      "dates_2026": "23 Nov – 31 Dec 2026",
+      "hours": "Sun–Thu 11–22, Fri–Sat 11–23, 24 Dec 11–18",
+      "blurb": "Upscale tent village between the two domed churches: fine crafts tent, international stage, gourmet food, New Year's fireworks.",
+      "tags": {
+        "historic_square": true,
+        "handcrafts": true,
+        "live_music": true,
+        "special_event": true,
+        "entry_fee": true,
+        "big_city": true,
+        "big_crowds": true,
+        "small_cosy": false
+      },
+      "website": null,
+      "note": "€2 entry; free Mon–Fri 11–14 (not 24–26 & 31 Dec).",
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.berlin.de/weihnachtsmarkt/3235772-3496862-christmas-market-at-gendarmenmarkt.html",
+        "https://www.visitberlin.de/en/node/968760"
+      ]
+    },
+    {
+      "id": "luebeck",
+      "name": "Lübecker Weihnachtsmarkt",
+      "city": "Lübeck",
+      "state": "Schleswig-Holstein",
+      "lat": 53.8666,
+      "lon": 10.6849,
+      "dates_2026": "23 Nov – 30 Dec 2026 (closed 24–25 Dec)",
+      "hours": "Sun–Thu 11–21, Fri–Sat 11–22",
+      "blurb": "'Christmas city of the north': market at the town hall, medieval market at St. Marien, maritime market with Ferris wheel, fairy-tale forest.",
+      "tags": {
+        "historic_square": true,
+        "medieval": true,
+        "ferris_wheel": true,
+        "waterside": true,
+        "kids_rides": true,
+        "handcrafts": true,
+        "sweet_treats": true,
+        "gluehwein": true
+      },
+      "website": "https://www.luebeck-weihnachtsmarkt.de",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.urlaubspiraten.de/reisen/weihnachtsferien/weihnachtsmaerkte",
+        "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/maritimer-weihnachtsmarkt-2/",
+        "https://www.hamburg-tourism.de/sehen-erleben/veranstaltungen/veranstaltungskalender/historischer-weihnachtsmarkt-2/"
+      ]
+    },
+    {
+      "id": "augsburg",
+      "name": "Augsburger Christkindlesmarkt",
+      "city": "Augsburg",
+      "state": "Bayern",
+      "lat": 48.3688,
+      "lon": 10.8982,
+      "dates_2026": "23 Nov – 24 Dec 2026",
+      "hours": null,
+      "blurb": "Rathausplatz market famous for the Engelesspiel, when angels appear in the town hall windows; kids' market on Moritzplatz.",
+      "tags": {
+        "historic_square": true,
+        "special_event": true,
+        "kids_rides": true,
+        "live_music": true,
+        "nativity": true,
+        "vegan_options": true,
+        "gluehwein": true,
+        "entry_fee": false
+      },
+      "website": "https://augsburgerchristkindlesmarkt.com/",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.festivalsindeutschland.de/festival/augsburger-christkindlesmarkt-engelesspiel",
+        "https://www.swissactivities.com/en-ch/christmas-markets/augsburg/",
+        "https://augsburgerchristkindlesmarkt.com/"
+      ]
+    },
+    {
+      "id": "dortmund",
+      "name": "Dortmunder Weihnachtsstadt",
+      "city": "Dortmund",
+      "state": "Nordrhein-Westfalen",
+      "lat": 51.513,
+      "lon": 7.4644,
+      "dates_2026": "19 Nov – 30 Dec 2026",
+      "hours": "Mon–Thu 11–21, Fri–Sat 11–22, Sun 12–21",
+      "blurb": "250+ stalls across the city centre around the giant Christmas tree on Hansaplatz; Westphalian ham and annual collector mugs.",
+      "tags": {
+        "lights": true,
+        "handcrafts": true,
+        "regional_food": true,
+        "sweet_treats": true,
+        "gluehwein": true,
+        "big_city": true,
+        "big_crowds": true,
+        "entry_fee": false,
+        "small_cosy": false
+      },
+      "website": null,
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.dortmund.de/dortmund-erleben/veranstaltungskalender/termin_129499.html",
+        "https://www.dortmund.de/dortmund-erleben/veranstaltungskalender/termin_129517.html"
+      ]
+    },
+    {
+      "id": "hannover",
+      "name": "Weihnachtsmarkt Hannover",
+      "city": "Hannover",
+      "state": "Niedersachsen",
+      "lat": 52.372,
+      "lon": 9.7351,
+      "dates_2026": "23 Nov – 22 Dec 2026",
+      "hours": "Daily 11–21",
+      "blurb": "Lower Saxony's biggest market in the old town around the Marktkirche, with a Finnish village, carousel and small Ferris wheel.",
+      "tags": {
+        "historic_square": true,
+        "ferris_wheel": true,
+        "kids_rides": true,
+        "regional_food": true,
+        "live_music": true,
+        "gluehwein": true,
+        "big_city": true,
+        "big_crowds": true,
+        "small_cosy": false
+      },
+      "website": "https://www.hannover.de/weihnachtsmarkt",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.hannover.de/Veranstaltungskalender/Weihnachten/Weihnachtsmarkt-Hannover",
+        "https://www.hannover.de/Tourismus/Top-Events-und-Veranstaltungen/Adventszeit-in-der-Region-Hannover/Weihnachtsmärkte-Region-Hannover/Weihnachtsmarkt-Hannover"
+      ]
+    },
+    {
+      "id": "muenster",
+      "name": "Weihnachtsmärkte Münster",
+      "city": "Münster",
+      "state": "Nordrhein-Westfalen",
+      "lat": 51.9625,
+      "lon": 7.628,
+      "dates_2026": "23 Nov – 23 Dec 2026 (Lamberti until 22 Dec)",
+      "hours": "Fri–Sat 11–21",
+      "blurb": "Six markets in the old town; the one around the historic town hall is about 70% crafts.",
+      "tags": {
+        "historic_square": true,
+        "handcrafts": true,
+        "live_music": true,
+        "gluehwein": true,
+        "big_crowds": true,
+        "entry_fee": false
+      },
+      "website": "https://www.stadt-muenster.de/weihnachtsmarkt",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.stadt-muenster.de/nl/weihnachten/startseite",
+        "https://www.festivalsindeutschland.de/festival/weihnachtsmarkt-historisches-rathaus-muenster"
+      ]
+    },
+    {
+      "id": "heidelberg",
+      "name": "Heidelberger Weihnachtsmarkt",
+      "city": "Heidelberg",
+      "state": "Baden-Württemberg",
+      "lat": 49.4106,
+      "lon": 8.7062,
+      "dates_2026": "23 Nov – 22 Dec 2026",
+      "hours": "Sun–Fri 11–21, Sat 11–22",
+      "blurb": "Six old-town squares below the castle; ice rink on Karlsplatz with castle view (open until 6 Jan 2027).",
+      "tags": {
+        "castle_setting": true,
+        "ice_skating": true,
+        "historic_square": true,
+        "gluehwein": true,
+        "entry_fee": false
+      },
+      "website": null,
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.festivalsindeutschland.de/festival/heidelberger-weihnachtsmarkt",
+        "https://www.heidelberg24.de/heidelberg/verkehr-zum-weihnachtsmarkt-umleitungen-fuer-oepnv-und-autos-94598997.html"
+      ]
+    },
+    {
+      "id": "esslingen",
+      "name": "Esslinger Mittelaltermarkt & Weihnachtsmarkt",
+      "city": "Esslingen am Neckar",
+      "state": "Baden-Württemberg",
+      "lat": 48.7406,
+      "lon": 9.3076,
+      "dates_2026": "24 Nov – 22 Dec 2026",
+      "hours": "Sun–Thu 11–20:30, Fri–Sat 11–21:30",
+      "blurb": "About 180 stalls: a medieval market with smiths, jugglers and fire artists next to a classic Christmas market.",
+      "tags": {
+        "medieval": true,
+        "handcrafts": true,
+        "workshops": true,
+        "live_music": true,
+        "special_event": true,
+        "historic_square": true,
+        "gluehwein": true,
+        "entry_fee": false
+      },
+      "website": null,
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.festivalsindeutschland.de/festival/esslinger-mittelaltermarkt-weihnachtsmarkt",
+        "https://www.swissactivities.com/en-ch/christmas-markets/esslingen/"
+      ]
+    },
+    {
+      "id": "ludwigsburg",
+      "name": "Barock-Weihnachtsmarkt Ludwigsburg",
+      "city": "Ludwigsburg",
+      "state": "Baden-Württemberg",
+      "lat": 48.8974,
+      "lon": 9.1916,
+      "dates_2026": "24 Nov – 22 Dec 2026",
+      "hours": null,
+      "blurb": "Baroque market square crowned by giant illuminated angel figures; around 150 exhibitors.",
+      "tags": {
+        "lights": true,
+        "historic_square": true,
+        "gluehwein": true
+      },
+      "website": null,
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.stuttgarter-zeitung.de/panorama/weihnachtsmaerkte-2026-die-schoensten-ziele-rund-um-stuttgart-79680199.html"
+      ]
+    },
+    {
+      "id": "stuttgart",
+      "name": "Stuttgarter Weihnachtsmarkt",
+      "city": "Stuttgart",
+      "state": "Baden-Württemberg",
+      "lat": 48.7753,
+      "lon": 9.1783,
+      "dates_2026": "25 Nov – 23 Dec 2026",
+      "hours": null,
+      "blurb": "One of the largest markets in Europe, famous for its decorated stall roofs; Ferris wheel on Schlossplatz and a kids' fairy-tale land.",
+      "tags": {
+        "ferris_wheel": true,
+        "lights": true,
+        "kids_rides": true,
+        "live_music": true,
+        "vegan_options": true,
+        "handcrafts": true,
+        "castle_setting": true,
+        "big_city": true,
+        "big_crowds": true,
+        "entry_fee": false,
+        "small_cosy": false
+      },
+      "website": "https://www.stuttgarter-weihnachtsmarkt.de/",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.stuttgarter-weihnachtsmarkt.de/",
+        "https://www.stuttgarter-zeitung.de/panorama/weihnachtsmaerkte-2026-die-schoensten-ziele-rund-um-stuttgart-79680199.html"
+      ]
+    },
+    {
+      "id": "frankfurt",
+      "name": "Frankfurter Weihnachtsmarkt",
+      "city": "Frankfurt am Main",
+      "state": "Hessen",
+      "lat": 50.1106,
+      "lon": 8.6821,
+      "dates_2026": "23 Nov – 22 Dec 2026",
+      "hours": "Mon–Sat 10–21, Sun 11–21",
+      "blurb": "200+ stalls from Römerberg to the Main; Ferris wheel on Roßmarkt, queer 'Rosa Weihnacht', kids' market and hot apple wine.",
+      "tags": {
+        "historic_square": true,
+        "ferris_wheel": true,
+        "regional_food": true,
+        "alternative": true,
+        "vegan_options": true,
+        "kids_rides": true,
+        "live_music": true,
+        "lights": true,
+        "nativity": true,
+        "gluehwein": true,
+        "big_city": true,
+        "big_crowds": true,
+        "entry_fee": false,
+        "small_cosy": false
+      },
+      "website": "https://www.frankfurt-tourismus.de/Entdecken-und-Erleben/Feste-Veranstaltungen/frankfurter-weihnachtsmarkt",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.festivalsindeutschland.de/festival/frankfurter-weihnachtsmarkt",
+        "https://www.melia.com/en/blog/travel/best-christmas-markets-frankfurt",
+        "https://pixidia.com/?p=92579"
+      ]
+    },
+    {
+      "id": "rothenburg",
+      "name": "Reiterlesmarkt",
+      "city": "Rothenburg ob der Tauber",
+      "state": "Bayern",
+      "lat": 49.3772,
+      "lon": 10.179,
+      "dates_2026": "20 Nov – 23 Dec 2026 (closed 22 Nov)",
+      "hours": "Sun–Thu 11–19, Fri–Sat 11–20",
+      "blurb": "61 stalls in a walled medieval town; Schneeballen pastry, daily brass music, opening with the Reiterle on horseback (27 Nov).",
+      "tags": {
+        "historic_square": true,
+        "small_cosy": true,
+        "regional_food": true,
+        "sweet_treats": true,
+        "handcrafts": true,
+        "gluehwein": true,
+        "live_music": true,
+        "special_event": true,
+        "big_city": false,
+        "entry_fee": false
+      },
+      "website": null,
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.festivalsindeutschland.de/festival/alt-rothenburger-reiterlesmarkt",
+        "https://pixidia.com/?p=93124",
+        "https://www.swissactivities.com/en-ch/christmas-markets/rothenburg/"
+      ]
+    },
+    {
+      "id": "ravennaschlucht",
+      "name": "Weihnachtsmarkt in der Ravennaschlucht",
+      "city": "Breitnau",
+      "state": "Baden-Württemberg",
+      "lat": 47.9356,
+      "lon": 8.0217,
+      "dates_2026": "26 Nov – 20 Dec 2026 (Advent weekends)",
+      "hours": null,
+      "blurb": "About 40 wooden huts in a Black Forest gorge below the 40 m railway viaduct, lit in blue, red and green after dark; crafts and Glühwein.",
+      "tags": {
+        "nature_setting": true,
+        "lights": true,
+        "handcrafts": true,
+        "gluehwein": true,
+        "entry_fee": true,
+        "small_cosy": true,
+        "big_city": false
+      },
+      "website": "https://www.hochschwarzwald.de/weihnachtsmarkt-ravennaschlucht",
+      "note": "SOLD OUT for 2026 – tickets only via official resale. Cash only on site.",
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.sonnenklar.tv/news/weihnachtsmarkt-ravennaschlucht-2026-ausverkauft-tipps/",
+        "https://www.stuttgarter-zeitung.de/lokales/baden-wuerttemberg/ravennaschlucht-weihnachtsmarkt-2025-baden-wuerttembergs-magischster-weihnachtsmarkt-78414701.html",
+        "https://phototravellers.de/weihnachtsmarkt-ravennaschlucht/",
+        "https://www.mvp.de/baden-wuerttemberg/veranstaltungen/weihnachtsmarkt-in-der-ravennaschlucht-shuttle-28-11-2026-breitnau/"
+      ]
+    },
+    {
+      "id": "gengenbach",
+      "name": "Gengenbacher Adventsmarkt",
+      "city": "Gengenbach",
+      "state": "Baden-Württemberg",
+      "lat": 48.4042,
+      "lon": 8.0137,
+      "dates_2026": "27 Nov – 23 Dec 2026",
+      "hours": "Calendar windows open daily at 18:00",
+      "blurb": "The town hall becomes the world's largest Advent calendar; ~60 stalls in the half-timbered old town. (Town hall under scaffolding in 2026, calendar still runs.)",
+      "tags": {
+        "lights": true,
+        "historic_square": true,
+        "small_cosy": true,
+        "handcrafts": true,
+        "live_music": true,
+        "special_event": true,
+        "big_city": false,
+        "entry_fee": false
+      },
+      "website": "https://www.gengenbach.info",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.festivalsindeutschland.de/festival/gengenbacher-adventskalender",
+        "https://web.de/magazine/reise/groesste-adventskalender-welt-deutschland-42919758"
+      ]
+    },
+    {
+      "id": "quedlinburg",
+      "name": "Adventsstadt Quedlinburg",
+      "city": "Quedlinburg",
+      "state": "Sachsen-Anhalt",
+      "lat": 51.7896,
+      "lon": 11.1416,
+      "dates_2026": "25 Nov – 22 Dec 2026",
+      "hours": "Advent in den Höfen: 28–29 Nov, 5–6 & 12–13 Dec",
+      "blurb": "UNESCO half-timbered town: 50+ stalls at the town hall, a living Advent calendar, and 'Advent in den Höfen' opening ~20 hidden courtyards.",
+      "tags": {
+        "historic_square": true,
+        "small_cosy": true,
+        "handcrafts": true,
+        "live_music": true,
+        "special_event": true,
+        "medieval": true,
+        "big_city": false
+      },
+      "website": null,
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.festivalsindeutschland.de/festival/adventsstadt-quedlinburg",
+        "https://www.travelbook.de/attraktionen/der-schoensten-weihnachtsmaerkte-im-harz"
+      ]
+    },
+    {
+      "id": "luebbenau-spreewald",
+      "name": "Spreewaldweihnacht",
+      "city": "Lübbenau",
+      "state": "Brandenburg",
+      "lat": 51.8667,
+      "lon": 13.9667,
+      "dates_2026": "28–29 Nov & 5–6 Dec 2026",
+      "hours": null,
+      "blurb": "Two markets – Lübbenau harbour and the Lehde open-air museum – linked by heated Spreewald punts through the canals. Tickets required.",
+      "tags": {
+        "waterside": true,
+        "small_cosy": true,
+        "handcrafts": true,
+        "regional_food": true,
+        "entry_fee": true,
+        "big_city": false
+      },
+      "website": "https://www.spreewaldweihnacht.de",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.festivalsindeutschland.de/festival/spreewaldweihnacht-luebbenau-lehde",
+        "https://www.berlin.de/tourismus/brandenburg/veranstaltungen/7732908-3479097-spreewaldweihnacht-in-luebbenau.html"
+      ]
+    },
+    {
+      "id": "seiffen",
+      "name": "Seiffener Weihnacht",
+      "city": "Seiffen",
+      "state": "Sachsen",
+      "lat": 50.6497,
+      "lon": 13.4544,
+      "dates_2026": "27 Nov – 22 Dec 2026",
+      "hours": "Big miners' parade 12 Dec",
+      "blurb": "The Erzgebirge toy village: nutcrackers, smokers and pyramids straight from the workshops; 40+ stalls, free entry.",
+      "tags": {
+        "woodcraft": true,
+        "handcrafts": true,
+        "workshops": true,
+        "special_event": true,
+        "small_cosy": true,
+        "big_city": false,
+        "entry_fee": false
+      },
+      "website": null,
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.festivalsindeutschland.de/festival/seiffener-weihnacht",
+        "https://www.festivalsindeutschland.de/festival/bergparade-seiffen"
+      ]
+    },
+    {
+      "id": "annaberg",
+      "name": "Annaberger Weihnachtsmarkt",
+      "city": "Annaberg-Buchholz",
+      "state": "Sachsen",
+      "lat": 50.5795,
+      "lon": 13.0013,
+      "dates_2026": "27 Nov – 23 Dec 2026",
+      "hours": "Sun–Thu 10–19, Fri–Sat 10–20; miners' parade 20 Dec",
+      "blurb": "80+ stalls around St. Annen church: giant market pyramid, Erzgebirge crafts, nativity exhibition and Advent concerts.",
+      "tags": {
+        "woodcraft": true,
+        "handcrafts": true,
+        "special_event": true,
+        "historic_square": true,
+        "regional_food": true,
+        "nativity": true,
+        "live_music": true,
+        "big_city": false,
+        "entry_fee": false
+      },
+      "website": null,
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.festivalsindeutschland.de/festival/annaberger-weihnachtsmarkt",
+        "https://www.festivalsindeutschland.de/festival/grosse-bergparade-annaberg-buchholz"
+      ]
+    },
+    {
+      "id": "freiberg",
+      "name": "Freiberger Christmarkt",
+      "city": "Freiberg",
+      "state": "Sachsen",
+      "lat": 50.9171,
+      "lon": 13.3424,
+      "dates_2026": "24 Nov – 22 Dec 2026",
+      "hours": "Mon–Thu 10–20, Fri–Sat 10–22, Sun 10:30–20",
+      "blurb": "Mining-tradition market on the Obermarkt: ~95 huts, 9 m pyramid, torchlight miners' parade on 5 Dec.",
+      "tags": {
+        "woodcraft": true,
+        "special_event": true,
+        "historic_square": true,
+        "sweet_treats": true,
+        "gluehwein": true,
+        "big_city": false,
+        "entry_fee": false
+      },
+      "website": "https://www.freiberger-christmarkt.de",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.freiberg.de/en/culture-tourism/events/freiberg-christmas-market",
+        "https://www.festivalsindeutschland.de/festival/freiberger-christmarkt"
+      ]
+    },
+    {
+      "id": "chemnitz",
+      "name": "Chemnitzer Weihnachtsmarkt",
+      "city": "Chemnitz",
+      "state": "Sachsen",
+      "lat": 50.833,
+      "lon": 12.9198,
+      "dates_2026": "27 Nov – 23 Dec 2026",
+      "hours": "Great miners' parade 28 Nov",
+      "blurb": "About 200 stalls around the town hall plus an Erzgebirge village with a giant pyramid.",
+      "tags": {
+        "woodcraft": true,
+        "regional_food": true,
+        "sweet_treats": true,
+        "handcrafts": true,
+        "kids_rides": true,
+        "workshops": true,
+        "live_music": true,
+        "special_event": true,
+        "historic_square": true,
+        "big_crowds": true
+      },
+      "website": "https://www.weihnachtsmarkt-chemnitz.de/",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.weihnachtsmarkt-chemnitz.de/",
+        "https://loudavymkrokem.cz/de/?p=461674"
+      ]
+    },
+    {
+      "id": "magdeburg",
+      "name": "Magdeburger Weihnachtsmarkt",
+      "city": "Magdeburg",
+      "state": "Sachsen-Anhalt",
+      "lat": 52.1316,
+      "lon": 11.6389,
+      "dates_2026": "23 Nov – 29 Dec 2026",
+      "hours": null,
+      "blurb": "140+ stalls around the town hall: Ferris wheel, ice rink, ~50 kinds of Glühwein and the medieval 'Kaiser Otto Pfalz'.",
+      "tags": {
+        "lights": true,
+        "ferris_wheel": true,
+        "ice_skating": true,
+        "nativity": true,
+        "historic_square": true,
+        "gluehwein": true,
+        "handcrafts": true,
+        "kids_rides": true,
+        "workshops": true,
+        "medieval": true
+      },
+      "website": "http://www.weihnachtsmarkt-magdeburg.de/",
+      "note": null,
+      "status": "2026 dates from organiser website",
+      "sources": [
+        "http://www.weihnachtsmarkt-magdeburg.de/"
+      ]
+    },
+    {
+      "id": "rostock",
+      "name": "Rostocker Weihnachtsmarkt",
+      "city": "Rostock",
+      "state": "Mecklenburg-Vorpommern",
+      "lat": 54.0883,
+      "lon": 12.135,
+      "dates_2026": "23 Nov – 22 Dec 2026",
+      "hours": null,
+      "blurb": "Northern Germany's largest market through the old town, with a 1924 steam carousel and a kids' craft forge.",
+      "tags": {
+        "historic_square": true,
+        "kids_rides": true,
+        "workshops": true,
+        "special_event": true,
+        "design_gifts": true,
+        "big_crowds": true,
+        "entry_fee": false
+      },
+      "website": "https://www.rostocker-weihnachtsmarkt.de/",
+      "note": null,
+      "status": "2026 dates from organiser website",
+      "sources": [
+        "https://www.rostocker-weihnachtsmarkt.de/"
+      ]
+    },
+    {
+      "id": "regensburg-thurn-und-taxis",
+      "name": "Romantischer Weihnachtsmarkt Schloss Thurn und Taxis",
+      "city": "Regensburg",
+      "state": "Bayern",
+      "lat": 49.0147,
+      "lon": 12.0928,
+      "dates_2026": "20 Nov – 23 Dec 2026",
+      "hours": null,
+      "blurb": "Princely palace courtyard with open fires, historic crafts and a living nativity; paid entry.",
+      "tags": {
+        "castle_setting": true,
+        "entry_fee": true,
+        "handcrafts": true,
+        "nativity": true,
+        "small_cosy": true
+      },
+      "website": null,
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.festivalsindeutschland.de/festival/romantischer-weihnachtsmarkt-thurn-und-taxis-regensburg",
+        "https://phototravellers.de/regensburg-weihnachtsmaerkte/"
+      ]
+    },
+    {
+      "id": "dresden-stallhof",
+      "name": "Mittelalter-Weihnacht im Stallhof",
+      "city": "Dresden",
+      "state": "Sachsen",
+      "lat": 51.0527,
+      "lon": 13.7388,
+      "dates_2026": "25 Nov – 23 Dec 2026",
+      "hours": "Daily 11–21:30",
+      "blurb": "Medieval market in the castle's old tournament yard: ~50 traders, craftsmen at work, minstrels, no electric light; entry fee.",
+      "tags": {
+        "medieval": true,
+        "castle_setting": true,
+        "handcrafts": true,
+        "workshops": true,
+        "live_music": true,
+        "entry_fee": true,
+        "big_city": true
+      },
+      "website": "https://www.mittelalter-weihnacht.de/",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.tradefairdates.com/Medieval-Christmas-Market-M8245/Dresden.html",
+        "https://www.visitsaxony.com/event/medieval-christmas-market"
+      ]
+    },
+    {
+      "id": "ruedesheim",
+      "name": "Weihnachtsmarkt der Nationen",
+      "city": "Rüdesheim am Rhein",
+      "state": "Hessen",
+      "lat": 49.979,
+      "lon": 7.9234,
+      "dates_2026": "19 Nov – 23 Dec 2026",
+      "hours": "Sun–Thu 11–20, Fri–Sat 11–21",
+      "blurb": "120+ stalls from many nations along the Drosselgasse in a Rhine wine town; try Rüdesheimer Kaffee.",
+      "tags": {
+        "waterside": true,
+        "regional_food": true,
+        "gluehwein": true,
+        "handcrafts": true,
+        "special_event": true,
+        "big_city": false
+      },
+      "website": "https://www.ruedesheimer-weihnachtsmarkt.de",
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.merian.de/deutschland/hessen/schoenste-weihnachtsmaerkte-in-hessen",
+        "https://whereisthemarket.com/?p=7927"
+      ]
+    },
+    {
+      "id": "goslar",
+      "name": "Weihnachtsmarkt & Weihnachtswald Goslar",
+      "city": "Goslar",
+      "state": "Niedersachsen",
+      "lat": 51.906,
+      "lon": 10.429,
+      "dates_2026": "25 Nov – 30 Dec 2026",
+      "hours": "Daily 10–20, Weihnachtswald until 22",
+      "blurb": "UNESCO old town with a 'Christmas forest' of lit trees on the Schuhhof, Ferris wheel and kids' train; Excellent European Christmas Market 2025.",
+      "tags": {
+        "historic_square": true,
+        "lights": true,
+        "ferris_wheel": true,
+        "kids_rides": true,
+        "regional_food": true,
+        "gluehwein": true,
+        "entry_fee": false,
+        "big_city": false
+      },
+      "website": null,
+      "note": null,
+      "status": "2026 dates confirmed",
+      "sources": [
+        "https://www.tourispo.de/sehenswuerdigkeit/weihnachtsmarkt-goslar.html",
+        "https://9staedte.de/en/?p=2371"
+      ]
+    },
+    {
+      "id": "schlitz",
+      "name": "Schlitzer Burgenweihnacht",
+      "city": "Schlitz",
+      "state": "Hessen",
+      "lat": 50.673,
+      "lon": 9.5606,
+      "dates_2026": "Advent weekends (2026 dates not confirmed)",
+      "hours": "2024: Sat–Sun 12–20",
+      "blurb": "Small castle town where a 42 m tower becomes the world's largest Christmas candle; live music and kids' programme.",
+      "tags": {
+        "castle_setting": true,
+        "lights": true,
+        "small_cosy": true,
+        "live_music": true,
+        "big_city": false
+      },
+      "website": "https://www.schlitz.de",
+      "note": null,
+      "status": "2026 dates NOT confirmed",
+      "sources": [
+        "https://www.hessenschau.de/freizeit/weihnachtsmarkt-in-schlitz-2024-oeffnungszeiten-und-infos-v3,weihnachtsmarkt-schlitz-106.html"
+      ]
+    }
+  ]
+}

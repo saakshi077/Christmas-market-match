@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Generated files
+app/index.html
+data/candidates.json
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

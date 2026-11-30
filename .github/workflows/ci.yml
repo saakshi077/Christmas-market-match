@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: services/api/requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -v   # includes data-quality checks on data/markets.json
+
+  build-images:
+    needs: test-api
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [api, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ${{ matrix.service }} image
+        run: docker build -f services/${{ matrix.service }}/Dockerfile -t marketmatch-${{ matrix.service }}:${{ github.sha }} .
+      - name: Smoke test api image
+        if: matrix.service == 'api'
+        run: |
+          docker run -d --name api -p 8000:8000 marketmatch-api:${{ github.sha }}
+          for i in $(seq 1 20); do curl -fs localhost:8000/ready && break; sleep 1; done
+          curl -fs -X POST localhost:8000/match -H 'Content-Type: application/json' \
+            -d '{"answers":{"medieval":"yes"},"limit":3}'

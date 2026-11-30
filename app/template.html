@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarketMatch prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, quick — a dating app for Christmas markets
+   IDEA: a wooden market stall at night; each card is a lit stall sign
+   PICTURE: the swipe card itself, big, with a hand-drawn category glyph
+   COLOUR and TYPE: pine green field, snow-white cards, cranberry accent; DM Serif Display + Figtree
+   LAYOUT: modest header, card centred as the hero, results as a ranked list below */
+:root{color-scheme:light dark;
+  --bg:light-dark(#1f5a43,#0c241b);--bg2:light-dark(#174734,#081a13);
+  --card:light-dark(#ffffff,#f4f1ea);--ink:#14231c;--paper:#f7f4ee;--muted:light-dark(#cfe3d8,#9fbfae);
+  --berry:#d7263d;--berry2:#a81529;--gold:#f2c14e;--line:rgba(255,255,255,.16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,var(--bg),var(--bg2));min-height:100vh;color:var(--paper);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1040px;margin:0 auto}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.4vw,34px)}
+header{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+header p{margin:4px 0 0;color:var(--muted)}
+.where{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-size:14px;color:var(--muted)}
+select,input[type=range]{font:inherit;font-size:16px}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--paper);padding:0 12px}
+input[type=range]{accent-color:var(--gold);width:140px}
+.deck{display:grid;place-items:center;padding-top:12px}
+.progress{width:min(440px,100%);height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.progress i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.stage{position:relative;width:min(440px,100%);height:440px}
+.card{position:absolute;inset:0;background:var(--card);color:var(--ink);border-radius:22px;padding:28px;display:flex;flex-direction:column;
+  box-shadow:0 2px 0 rgba(0,0,0,.08),0 24px 50px -18px rgba(0,0,0,.55);touch-action:none;user-select:none;cursor:grab}
+.card.back{transform:translateY(12px) scale(.95);opacity:.55;pointer-events:none}
+.card .cat{font-size:13px;font-weight:700;color:var(--berry2)}
+.card .glyph{flex:1;display:grid;place-items:center}
+.card .glyph svg{width:150px;height:150px}
+.card h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(24px,4vw,30px);line-height:1.12;margin:0;text-wrap:balance}
+.card .hint{font-size:14px;color:#5b6b63;margin-top:8px}
+.stamp{position:absolute;top:22px;right:22px;font-weight:700;font-size:18px;padding:4px 12px;border:3px solid;border-radius:8px;opacity:0;transform:rotate(8deg)}
+.anim{transition:transform .3s ease,opacity .3s ease}
+.btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid transparent;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.no{background:transparent;color:var(--paper);border-color:var(--line)}
+.maybe{background:var(--bg2);color:var(--paper);border-color:var(--muted)}
+.yes{background:var(--berry);color:#fff}
+.link{background:none;color:var(--muted);text-decoration:underline;padding:0 8px;min-height:44px}
+.keys{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+.results{display:grid;gap:14px;margin-top:18px}
+.res{background:var(--card);color:var(--ink);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px}
+.res h4{margin:0;font-size:19px}.res .sub{font-size:14px;color:#5b6b63}
+.res .pct{font-family:"DM Serif Display",serif;font-size:40px;line-height:1;color:var(--berry2);text-align:right;white-space:nowrap}
+.res .conf{font-size:13px;color:#5b6b63;text-align:right;white-space:nowrap}
+.res .why{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:13px;padding:3px 10px;border-radius:999px;background:#e8f1ec;color:#1d4a37}
+.chip.unk{background:#f1efe8;color:#6a6550}.chip.warn{background:#fde4e7;color:#8f1424}
+.when{font-size:14px;margin-top:6px;color:#14231c}.warnline{font-size:13px;margin-top:4px;color:#8f1424;font-weight:600}
+.site{display:inline-block;margin-top:6px;font-size:14px;color:#1f5a43;font-weight:600}
+.bar{grid-column:1/-1;height:6px;background:#ece9e1;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--berry)}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+.empty{background:var(--bg2);border:1px dashed var(--line);border-radius:16px;padding:24px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:600px){.stage{height:400px}.res .pct{font-size:32px}header{align-items:start}}
+@media(prefers-reduced-motion:reduce){.anim,.progress i{transition:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <header>
+    <div><h1>MarketMatch</h1><p>Swipe on experiences. We'll find your kind of Christmas market.</p></div>
+    <div class="where">
+      <label for="home">Starting from</label>
+      <select id="home"></select>
+      <span id="radiusWrap" hidden><label for="radius">within <b id="radiusVal">300</b> km</label> <input id="radius" type="range" min="50" max="800" step="25" value="300"></span>
+    </div>
+  </header>
+
+  <section id="deckView" class="deck" aria-live="polite">
+    <div class="progress"><i id="prog" style="width:0"></i></div>
+    <div class="stage" id="stage"></div>
+    <div class="btns">
+      <button class="no" id="bNo">No</button>
+      <button class="maybe" id="bMaybe">Maybe</button>
+      <button class="yes" id="bYes">Yes</button>
+    </div>
+    <div class="keys">Swipe or use ← no · ↓ maybe · → yes &nbsp; <button class="link" id="bUndo">Undo</button><button class="link" id="bSkip" hidden>Show my matches now</button></div>
+  </section>
+
+  <section id="resView" hidden>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-top:20px">
+      <h2>Your best matches</h2>
+      <button class="maybe" id="bRestart">Swipe again</button>
+    </div>
+    <div class="results" id="results"></div>
+    <p class="note" id="dataNote"></p>
+  </section>
+</div>
+
+<script>
+{
+const TAX = /*__TAXONOMY__*/null;
+const MARKETS = (/*__MARKETS__*/null).markets;
+const DATA_LABEL = /*__DATA_LABEL__*/"";
+
+const CITIES = [["Anywhere in Germany",null],["Berlin",[52.52,13.405]],["Hamburg",[53.551,9.994]],["München",[48.137,11.575]],
+  ["Köln",[50.938,6.96]],["Frankfurt am Main",[50.11,8.682]],["Stuttgart",[48.776,9.183]],["Düsseldorf",[51.227,6.773]],
+  ["Leipzig",[51.34,12.375]],["Dresden",[51.05,13.738]],["Hannover",[52.375,9.732]],["Nürnberg",[49.452,11.077]],["Bremen",[53.079,8.802]]];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const safeUrl = u => (typeof u === "string" && /^https?:\/\//.test(u)) ? u : null;
+
+// --- simple category glyphs (inline SVG) ---
+const G = {
+  "SEE":'<svg viewBox="0 0 100 100"><path d="M50 8l11 27 29 2-22 19 7 28-25-15-25 15 7-28L10 37l29-2z" fill="#f2c14e" stroke="#c99a22" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="8" fill="#fff6d8"/></svg>',
+  "EAT & DRINK":'<svg viewBox="0 0 100 100"><path d="M24 34h44v38a12 12 0 0 1-12 12H36a12 12 0 0 1-12-12z" fill="#d7263d"/><path d="M68 44h6a10 10 0 0 1 0 20h-6" fill="none" stroke="#a81529" stroke-width="6"/><path d="M24 44h44" stroke="#fff" stroke-width="5"/><path d="M36 26c0-6 6-6 6-12M50 26c0-6 6-6 6-12" stroke="#b7b2a6" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+  "BUY":'<svg viewBox="0 0 100 100"><rect x="18" y="40" width="64" height="46" rx="4" fill="#1f5a43"/><rect x="14" y="30" width="72" height="14" rx="3" fill="#2d7a5b"/><rect x="45" y="30" width="10" height="56" fill="#d7263d"/><path d="M50 30c-8-14-24-12-18-2 3 4 18 2 18 2zm0 0c8-14 24-12 18-2-3 4-18 2-18 2z" fill="#d7263d"/></svg>',
+  "DO":'<svg viewBox="0 0 100 100"><path d="M30 18h22l4 34h14a10 10 0 0 1 10 10v6H26z" fill="#1f5a43"/><path d="M20 78h64" stroke="#8a948f" stroke-width="5" stroke-linecap="round"/><path d="M34 68v10M70 68v10" stroke="#8a948f" stroke-width="4"/><path d="M36 30h12M37 40h12" stroke="#f2c14e" stroke-width="4"/></svg>',
+  "ATMOSPHERE":'<svg viewBox="0 0 100 100"><path d="M20 50L50 22l30 28v36H20z" fill="#a0522d"/><path d="M14 54L50 18l36 36" fill="none" stroke="#f4f1ea" stroke-width="8" stroke-linejoin="round"/><rect x="42" y="62" width="16" height="24" fill="#5a2e17"/><rect x="28" y="56" width="10" height="10" fill="#f2c14e"/><rect x="62" y="56" width="10" height="10" fill="#f2c14e"/></svg>'
+};
+
+// --- state ---
+const cards = TAX.cards;
+let answers = {}, idx = 0, history = [];
+
+// --- matching algorithm (scores are computed, never invented) ---
+const W = {yes:1, maybe:0.5, no:0};
+const UNKNOWN_CREDIT = 0.3;   // partial credit when we have no evidence either way
+function km(a,b){const R=6371,r=x=>x*Math.PI/180,dLa=r(b[0]-a[0]),dLo=r(b[1]-a[1]);
+  const h=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function score(m){
+  let num=0, den=0, known=0, liked=0, mult=1; const good=[], unk=[], warn=[];
+  for (const c of cards){
+    const a = answers[c.tag]; if (!a) continue;
+    const v = m.tags[c.tag], label = TAX.tags[c.tag].label;
+    if (c.kind === "dealbreaker"){
+      if (a === "no"){ if (v === true){mult*=0.6; warn.push(label);} else if (v === undefined) mult*=0.92; }
+      continue;
+    }
+    if (W[a] > 0){
+      den += W[a]; liked++;
+      if (v === true){num += W[a]; known++; good.push(label);}
+      else if (v === false){known++;}
+      else {num += W[a]*UNKNOWN_CREDIT; if (a==="yes") unk.push(label);}
+    } else if (v === true){ mult *= 0.96; warn.push(label); }
+  }
+  const s = (den ? num/den : 0.5) * mult;
+  return {pct: Math.round(s*100), conf: liked ? known/liked : 0, good, unk, warn};
+}
+
+// --- deck rendering ---
+function cardHTML(c, back){
+  const cat = TAX.tags[c.tag].category;
+  return `<div class="card${back?" back":""}" ${back?"":'id="top" tabindex="0"'}>
+    <div class="cat">${esc(cat)}</div><div class="glyph">${G[cat]||""}</div>
+    <h3>${esc(c.q)}</h3><div class="hint">${c.kind==="dealbreaker"?"Say No and we'll steer you away from it.":esc(TAX.tags[c.tag].label)}</div>
+    <div class="stamp" id="stamp"></div></div>`;
+}
+function renderDeck(){
+  $("prog").style.width = (idx/cards.length*100)+"%";
+  $("bSkip").hidden = Object.keys(answers).length < 8;
+  if (idx >= cards.length){ showResults(); return; }
+  $("stage").innerHTML = (cards[idx+1]?cardHTML(cards[idx+1],true):"") + cardHTML(cards[idx]);
+  bindDrag($("top"));
+}
+function answer(a){
+  if (idx >= cards.length) return;
+  const el = $("top"), dir = {no:-1, maybe:0, yes:1}[a];
+  answers[cards[idx].tag] = a; history.push(idx); idx++;
+  if (el){ el.classList.add("anim"); el.style.transform = dir ? `translateX(${dir*130}%) rotate(${dir*18}deg)` : "translateY(120%)"; el.style.opacity = 0; }
+  setTimeout(renderDeck, 260);
+}
+function undo(){ if (!history.length) return; idx = history.pop(); delete answers[cards[idx].tag]; $("resView").hidden = true; $("deckView").hidden = false; renderDeck(); }
+
+function bindDrag(el){
+  let x0=null, y0=null, dx=0, dy=0; const stamp = $("stamp");
+  el.addEventListener("pointerdown", e => { x0=e.clientX; y0=e.clientY; el.setPointerCapture(e.pointerId); });
+  el.addEventListener("pointermove", e => {
+    if (x0===null) return; dx=e.clientX-x0; dy=e.clientY-y0;
+    el.style.transform = `translate(${dx}px,${Math.max(dy,0)}px) rotate(${dx/18}deg)`;
+    const a = dy > 80 && Math.abs(dx) < 80 ? "maybe" : dx > 60 ? "yes" : dx < -60 ? "no" : null;
+    stamp.textContent = a ? a.toUpperCase() : ""; stamp.style.opacity = a ? 1 : 0;
+    stamp.style.color = stamp.style.borderColor = a==="yes" ? "#1f8a4c" : a==="no" ? "#a81529" : "#8a6d12";
+  });
+  const end = () => {
+    if (x0===null) return; x0=null;
+    if (dx > 100) answer("yes"); else if (dx < -100) answer("no"); else if (dy > 110) answer("maybe");
+    else { el.classList.add("anim"); el.style.transform=""; stamp.style.opacity=0; setTimeout(()=>el.classList.remove("anim"),300); }
+    dx=dy=0;
+  };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+}
+
+// --- results ---
+function showResults(){
+  $("deckView").hidden = true; $("resView").hidden = false; $("prog").style.width = "100%";
+  const home = CITIES[$("home").selectedIndex][1], radius = +$("radius").value;
+  const rows = MARKETS.map(m => ({m, s: score(m), d: home ? km(home,[m.lat,m.lon]) : null}))
+    .filter(r => r.d === null || r.d <= radius)
+    .sort((a,b) => b.s.pct - a.s.pct || b.s.conf - a.s.conf || (a.d??0) - (b.d??0))
+    .slice(0, 10);
+  $("results").innerHTML = rows.length ? rows.map(({m,s,d}) => `
+    <article class="res">
+      <div><h4>${esc(m.name)}</h4><div class="sub">${esc(m.city)}${m.state?", "+esc(m.state):""}${d!==null?` · ${Math.round(d)} km away`:""}</div>
+        <div class="sub" style="margin-top:4px">${esc(m.blurb)}</div>
+        ${m.dates_2026?`<div class="when"><b>${esc(m.dates_2026)}</b>${m.hours?` · ${esc(m.hours)}`:""}</div>`:""}
+        ${m.note?`<div class="warnline">${esc(m.note)}</div>`:""}
+        ${m.status&&!/confirmed$/.test(m.status)?`<div class="sub">${esc(m.status)}</div>`:""}
+        ${safeUrl(m.website)?`<a class="site" href="${esc(safeUrl(m.website))}" target="_blank" rel="noopener">Official website</a>`:""}</div>
+      <div><div class="pct">${s.pct}%</div><div class="conf">${s.conf>=.75?"High":s.conf>=.4?"Medium":"Low"} confidence</div></div>
+      <div class="bar"><i style="width:${s.pct}%"></i></div>
+      <div class="why">${s.good.map(g=>`<span class="chip">✓ ${esc(g)}</span>`).join("")}
+        ${s.unk.slice(0,3).map(g=>`<span class="chip unk">? ${esc(g)}</span>`).join("")}
+        ${s.warn.map(g=>`<span class="chip warn">✕ ${esc(g)}</span>`).join("")}</div>
+    </article>`).join("")
+    : `<div class="empty">No markets within ${radius} km yet. Widen the radius or pick another starting point.</div>`;
+  $("dataNote").textContent = `✓ confirmed · ? no evidence yet (partial credit) · ✕ something you said no to. ${DATA_LABEL}`;
+}
+
+// --- controls ---
+$("home").innerHTML = CITIES.map(c => `<option>${esc(c[0])}</option>`).join("");
+$("home").onchange = () => { $("radiusWrap").hidden = !$("home").selectedIndex; if (!$("resView").hidden) showResults(); };
+$("radius").oninput = () => { $("radiusVal").textContent = $("radius").value; if (!$("resView").hidden) showResults(); };
+$("bNo").onclick = () => answer("no"); $("bMaybe").onclick = () => answer("maybe"); $("bYes").onclick = () => answer("yes");
+$("bUndo").onclick = undo; $("bSkip").onclick = showResults;
+$("bRestart").onclick = () => { answers = {}; idx = 0; history = []; $("resView").hidden = true; $("deckView").hidden = false; renderDeck(); };
+document.addEventListener("keydown", e => {
+  if ($("deckView").hidden || e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowLeft") answer("no"); else if (e.key === "ArrowRight") answer("yes");
+  else if (e.key === "ArrowDown"){ e.preventDefault(); answer("maybe"); }
+});
+renderDeck();
+}
+</script>
+</body>
+</html>

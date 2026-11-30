@@ -1,0 +1,7 @@
+**/__pycache__
+**/*.pyc
+.git
+.github
+.pytest_cache
+app/index.html
+data/candidates.json
