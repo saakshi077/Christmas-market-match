@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from services.api.app.data import load_dataset
+from app.data import load_dataset
 
 
 def test_real_dataset_is_valid():
