@@ -1,0 +1,26 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]        # every push to main redeploys the site
+
+permissions:
+  contents: read
+  pages: write              # allowed to publish to GitHub Pages
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4              # get your code
+      - uses: actions/setup-python@v5          # install Python
+        with:
+          python-version: "3.12"
+      - run: python app/build.py               # build index.html with the market data inside
+      - run: mkdir site && cp app/index.html site/index.html
+      - uses: actions/upload-pages-artifact@v3 # hand the "site" folder to GitHub Pages
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4          # publish it
