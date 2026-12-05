@@ -14,7 +14,7 @@ class MatchRequest(BaseModel):
     answers: dict[str, Answer] = Field(description="tag id -> yes / maybe / no")
     home: Location | None = None
     radius_km: float | None = Field(default=None, gt=0, le=2000)
-    limit: int = Field(default=10, ge=1, le=50)
+    limit: int = Field(default=5, ge=1, le=50)
 
     model_config = {"json_schema_extra": {"example": {
         "answers": {"medieval": "yes", "handcrafts": "yes", "small_cosy": "yes", "big_crowds": "no"},
@@ -44,6 +44,9 @@ class Market(MarketSummary):
 class MatchResult(BaseModel):
     market: MarketSummary
     score: int = Field(description="0-100, computed by the matching algorithm")
+    label: Literal["Great match", "Good match", "Partial match", "Weak match"]
+    wishes_met: int = Field(description="how many of the user's Yes answers this market is confirmed to have")
+    wishes_total: int = Field(description="how many cards the user answered Yes")
     confidence: float
     confidence_label: Literal["high", "medium", "low"]
     distance_km: float | None

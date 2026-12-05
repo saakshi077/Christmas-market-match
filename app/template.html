@@ -54,7 +54,9 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-
 .results{display:grid;gap:14px;margin-top:18px}
 .res{background:var(--card);color:var(--ink);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px}
 .res h4{margin:0;font-size:19px}.res .sub{font-size:14px;color:#5b6b63}
-.res .pct{font-family:"DM Serif Display",serif;font-size:40px;line-height:1;color:var(--berry2);text-align:right;white-space:nowrap}
+.res .label{font-family:"DM Serif Display",serif;font-size:24px;line-height:1.1;color:var(--berry2);text-align:right;white-space:nowrap}
+.res .top{font-size:12px;font-weight:700;color:#fff;background:var(--berry);border-radius:999px;padding:2px 10px;display:inline-block;float:right;margin-bottom:6px}
+.res .wish{font-size:14px;font-weight:600;color:#1d4a37;margin-top:4px}
 .res .conf{font-size:13px;color:#5b6b63;text-align:right;white-space:nowrap}
 .res .why{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{font-size:13px;padding:3px 10px;border-radius:999px;background:#e8f1ec;color:#1d4a37}
@@ -65,7 +67,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-
 .note{font-size:13px;color:var(--muted);margin-top:16px}
 .empty{background:var(--bg2);border:1px dashed var(--line);border-radius:16px;padding:24px;color:var(--muted)}
 [hidden]{display:none!important}
-@media(max-width:600px){.stage{height:400px}.res .pct{font-size:32px}header{align-items:start}}
+@media(max-width:600px){.stage{height:400px}.res .label{font-size:20px}header{align-items:start}}
 @media(prefers-reduced-motion:reduce){.anim,.progress i{transition:none}}
 </style>
 </head>
@@ -93,10 +95,11 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-
 
   <section id="resView" hidden>
     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-top:20px">
-      <h2>Your best matches</h2>
+      <h2>Your top matches</h2>
       <button class="maybe" id="bRestart">Swipe again</button>
     </div>
     <div class="results" id="results"></div>
+    <div style="text-align:center;margin-top:16px"><button class="maybe" id="bMore" hidden>Show 5 more</button></div>
     <p class="note" id="dataNote"></p>
   </section>
 </div>
@@ -136,7 +139,7 @@ const UNKNOWN_CREDIT = 0.3;   // partial credit when we have no evidence either 
 function km(a,b){const R=6371,r=x=>x*Math.PI/180,dLa=r(b[0]-a[0]),dLo=r(b[1]-a[1]);
   const h=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
 function score(m){
-  let num=0, den=0, known=0, liked=0, mult=1; const good=[], unk=[], warn=[];
+  let num=0, den=0, known=0, liked=0, mult=1, wt=0, wm=0; const good=[], unk=[], warn=[];
   for (const c of cards){
     const a = answers[c.tag]; if (!a) continue;
     const v = m.tags[c.tag], label = TAX.tags[c.tag].label;
@@ -146,14 +149,19 @@ function score(m){
     }
     if (W[a] > 0){
       den += W[a]; liked++;
+      if (a === "yes") { wt++; if (v === true) wm++; }   // "must-haves" = cards answered Yes
       if (v === true){num += W[a]; known++; good.push(label);}
       else if (v === false){known++;}
       else {num += W[a]*UNKNOWN_CREDIT; if (a==="yes") unk.push(label);}
     } else if (v === true){ mult *= 0.96; warn.push(label); }
   }
   const s = (den ? num/den : 0.5) * mult;
-  return {pct: Math.round(s*100), conf: liked ? known/liked : 0, good, unk, warn};
+  return {pct: Math.round(s*100), conf: liked ? known/liked : 0, good, unk, warn, wt, wm};
 }
+// Plain-language label for a score (same thresholds as the API)
+const matchLabel = p => p >= 70 ? "Great match" : p >= 55 ? "Good match" : p >= 40 ? "Partial match" : "Weak match";
+const PAGE = 5;            // results shown at first, and added per "Show more"
+let allRows = [], shown = PAGE;
 
 // --- deck rendering ---
 function cardHTML(c, back){
@@ -203,34 +211,42 @@ async function getRows(home, radius){
   if (!API) return MARKETS.map(m => ({m, s: score(m), d: home ? km(home,[m.lat,m.lon]) : null}))
     .filter(r => r.d === null || r.d <= radius)
     .sort((a,b) => b.s.pct - a.s.pct || b.s.conf - a.s.conf || (a.d??0) - (b.d??0))
-    .slice(0, 10);
+    .slice(0, 20);
   const r = await fetch(`${API}/match`, {method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({answers, home: home ? {lat: home[0], lon: home[1]} : null, radius_km: home ? radius : null, limit: 10})});
+    body: JSON.stringify({answers, home: home ? {lat: home[0], lon: home[1]} : null, radius_km: home ? radius : null, limit: 20})});
   if (!r.ok) throw new Error(`API ${r.status}`);
   return (await r.json()).results.map(x => ({m: x.market, d: x.distance_km,
-    s: {pct: x.score, conf: x.confidence, good: x.matched, unk: x.unknown, warn: x.warnings}}));
+    s: {pct: x.score, conf: x.confidence, good: x.matched, unk: x.unknown, warn: x.warnings,
+        wt: x.wishes_total, wm: x.wishes_met}}));
 }
 async function showResults(){
   $("deckView").hidden = true; $("resView").hidden = false; $("prog").style.width = "100%";
   const home = CITIES[$("home").selectedIndex][1], radius = +$("radius").value;
-  let rows;
-  try { rows = await getRows(home, radius); }
-  catch (e) { $("results").innerHTML = `<div class="empty">Couldn't reach the MarketMatch API. Please try again in a moment.</div>`; return; }
-  $("results").innerHTML = rows.length ? rows.map(({m,s,d}) => `
+  try { allRows = await getRows(home, radius); }
+  catch (e) { $("results").innerHTML = `<div class="empty">Couldn't reach the MarketMatch API. Please try again in a moment.</div>`; $("bMore").hidden = true; return; }
+  shown = PAGE;
+  renderResults(radius);
+}
+function renderResults(radius){
+  const rows = allRows.slice(0, shown);
+  $("results").innerHTML = rows.length ? rows.map(({m,s,d}, i) => `
     <article class="res">
       <div><h4>${esc(m.name)}</h4><div class="sub">${esc(m.city)}${m.state?", "+esc(m.state):""}${d!==null?` · ${Math.round(d)} km away`:""}</div>
+        ${s.wt ? `<div class="wish">Has ${s.wm} of your ${s.wt} must-haves</div>` : ""}
         <div class="sub" style="margin-top:4px">${esc(m.blurb)}</div>
         ${m.dates_2026?`<div class="when"><b>${esc(m.dates_2026)}</b>${m.hours?` · ${esc(m.hours)}`:""}</div>`:""}
         ${m.note?`<div class="warnline">${esc(m.note)}</div>`:""}
         ${m.status&&!/confirmed$/.test(m.status)?`<div class="sub">${esc(m.status)}</div>`:""}
         ${safeUrl(m.website)?`<a class="site" href="${esc(safeUrl(m.website))}" target="_blank" rel="noopener">Official website</a>`:""}</div>
-      <div><div class="pct">${s.pct}%</div><div class="conf">${s.conf>=.75?"High":s.conf>=.4?"Medium":"Low"} confidence</div></div>
+      <div>${i===0?`<div class="top">Top pick</div>`:""}<div class="label">${matchLabel(s.pct)}</div>
+        <div class="conf">${s.pct}% · ${s.conf>=.75?"high":s.conf>=.4?"medium":"low"} confidence</div></div>
       <div class="bar"><i style="width:${s.pct}%"></i></div>
       <div class="why">${s.good.map(g=>`<span class="chip">✓ ${esc(g)}</span>`).join("")}
         ${s.unk.slice(0,3).map(g=>`<span class="chip unk">? ${esc(g)}</span>`).join("")}
         ${s.warn.map(g=>`<span class="chip warn">✕ ${esc(g)}</span>`).join("")}</div>
     </article>`).join("")
     : `<div class="empty">No markets within ${radius} km yet. Widen the radius or pick another starting point.</div>`;
+  $("bMore").hidden = shown >= allRows.length;
   $("dataNote").textContent = `✓ confirmed · ? no evidence yet (partial credit) · ✕ something you said no to. ${DATA_LABEL}`;
 }
 
@@ -239,6 +255,7 @@ $("home").innerHTML = CITIES.map(c => `<option>${esc(c[0])}</option>`).join("");
 $("home").onchange = () => { $("radiusWrap").hidden = !$("home").selectedIndex; if (!$("resView").hidden) showResults(); };
 $("radius").oninput = () => { $("radiusVal").textContent = $("radius").value; if (!$("resView").hidden) showResults(); };
 $("bNo").onclick = () => answer("no"); $("bMaybe").onclick = () => answer("maybe"); $("bYes").onclick = () => answer("yes");
+$("bMore").onclick = () => { shown += PAGE; renderResults(+$("radius").value); };
 $("bUndo").onclick = undo; $("bSkip").onclick = showResults;
 $("bRestart").onclick = () => { answers = {}; idx = 0; history = []; $("resView").hidden = true; $("deckView").hidden = false; renderDeck(); };
 document.addEventListener("keydown", e => {

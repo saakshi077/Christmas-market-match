@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from services.api.app.main import app
+from app.main import app
 
 client = TestClient(app)
 
@@ -37,6 +37,14 @@ def test_match_returns_ranked_results():
     scores = [x["score"] for x in results]
     assert scores == sorted(scores, reverse=True)
     assert all(0 <= s <= 100 for s in scores)
+    top = results[0]
+    assert top["label"] in {"Great match", "Good match", "Partial match", "Weak match"}
+    assert top["wishes_total"] == 3 and 0 <= top["wishes_met"] <= 3
+
+
+def test_match_returns_five_by_default():
+    r = client.post("/match", json={"answers": {"lights": "yes"}})
+    assert len(r.json()["results"]) == 5
 
 
 def test_match_with_radius_only_returns_nearby():
@@ -59,3 +67,9 @@ def test_match_rejects_bad_answer_value():
 def test_match_rejects_bad_coordinates():
     r = client.post("/match", json={"answers": {"lights": "yes"}, "home": {"lat": 200, "lon": 0}})
     assert r.status_code == 422
+
+
+def test_root_redirects_to_docs():
+    r = client.get("/", follow_redirects=False)
+    assert r.status_code == 307 and r.headers["location"] == "/docs"
+    assert client.get("/docs").status_code == 200

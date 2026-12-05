@@ -1,6 +1,6 @@
 import pytest
 
-from services.api.app.scoring import haversine_km, rank, score_market
+from app.scoring import haversine_km, match_label, rank, score_market
 
 TAGS = {t: {"label": t.title()} for t in ("medieval", "handcrafts", "small_cosy", "big_crowds", "ice_skating")}
 CARDS = [
@@ -91,3 +91,22 @@ def test_rank_filters_by_radius_and_sorts():
 def test_rank_limit():
     ms = [mk(str(i), medieval=True) for i in range(20)]
     assert len(rank(ms, {"medieval": "yes"}, CARDS, TAGS, limit=5)) == 5
+
+
+def test_must_haves_count_only_yes_answers():
+    m = mk("a", medieval=True, handcrafts=False)  # small_cosy unknown
+    s = score_market(m, {"medieval": "yes", "handcrafts": "yes", "small_cosy": "yes", "ice_skating": "maybe"},
+                     CARDS, TAGS)
+    assert (s.wishes_met, s.wishes_total) == (1, 3)
+
+
+@pytest.mark.parametrize("pct,label", [(100, "Great match"), (70, "Great match"), (69, "Good match"),
+                                       (55, "Good match"), (54, "Partial match"), (40, "Partial match"),
+                                       (39, "Weak match"), (0, "Weak match")])
+def test_match_labels(pct, label):
+    assert match_label(pct) == label
+
+
+def test_rank_default_limit_is_five():
+    ms = [mk(str(i), medieval=True) for i in range(20)]
+    assert len(rank(ms, {"medieval": "yes"}, CARDS, TAGS)) == 5

@@ -25,6 +25,12 @@ class Score:
     matched: list[str] = field(default_factory=list)
     unknown: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    wishes_total: int = 0   # cards answered "yes" (the user's must-haves)
+    wishes_met: int = 0     # ... that this market is confirmed to have
+
+    @property
+    def label(self) -> str:
+        return match_label(self.pct)
 
     @property
     def confidence_label(self) -> str:
@@ -59,6 +65,10 @@ def score_market(market: dict, answers: dict[str, str], cards: list[dict], tags:
             continue
 
         weight = WEIGHTS[answer]
+        if answer == "yes":
+            s.wishes_total += 1
+            if value is True:
+                s.wishes_met += 1
         if weight > 0:
             den += weight
             liked += 1
@@ -82,6 +92,17 @@ def score_market(market: dict, answers: dict[str, str], cards: list[dict], tags:
     return s
 
 
+def match_label(pct: int) -> str:
+    """Plain-language label shown instead of a bare percentage."""
+    if pct >= 70:
+        return "Great match"
+    if pct >= 55:
+        return "Good match"
+    if pct >= 40:
+        return "Partial match"
+    return "Weak match"
+
+
 def haversine_km(a: tuple[float, float], b: tuple[float, float]) -> float:
     lat1, lon1, lat2, lon2 = map(radians, (*a, *b))
     h = sin((lat2 - lat1) / 2) ** 2 + cos(lat1) * cos(lat2) * sin((lon2 - lon1) / 2) ** 2
@@ -90,7 +111,7 @@ def haversine_km(a: tuple[float, float], b: tuple[float, float]) -> float:
 
 def rank(markets: list[dict], answers: dict[str, str], cards: list[dict], tags: dict,
          home: tuple[float, float] | None = None, radius_km: float | None = None,
-         limit: int = 10) -> list[tuple[dict, Score, float | None]]:
+         limit: int = 5) -> list[tuple[dict, Score, float | None]]:
     rows = []
     for m in markets:
         dist = haversine_km(home, (m["lat"], m["lon"])) if home else None

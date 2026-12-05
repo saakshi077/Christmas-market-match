@@ -12,6 +12,7 @@ import os
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 
 from .data import get_dataset
 from .schemas import Market, MarketSummary, MatchRequest, MatchResponse, MatchResult
@@ -27,6 +28,12 @@ app = FastAPI(title="MarketMatch API", version="0.1.0",
 origins = [o for o in os.environ.get("CORS_ORIGINS", "").split(",") if o]
 if origins:
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"], allow_headers=["*"])
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    """Opening the API in a browser lands on the interactive docs."""
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health", tags=["ops"])
@@ -75,7 +82,9 @@ def match(req: MatchRequest):
     log.info("match answers=%d home=%s results=%d", len(req.answers), bool(home), len(rows))
     return MatchResponse(
         total_considered=len(ds.markets),
-        results=[MatchResult(market=m, score=s.pct, confidence=round(s.confidence, 2),
+        results=[MatchResult(market=m, score=s.pct, label=s.label,
+                             wishes_met=s.wishes_met, wishes_total=s.wishes_total,
+                             confidence=round(s.confidence, 2),
                              confidence_label=s.confidence_label,
                              distance_km=round(d, 1) if d is not None else None,
                              matched=s.matched, unknown=s.unknown, warnings=s.warnings)
