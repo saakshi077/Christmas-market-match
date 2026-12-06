@@ -17,7 +17,7 @@ class MatchRequest(BaseModel):
     limit: int = Field(default=5, ge=1, le=50)
 
     model_config = {"json_schema_extra": {"example": {
-        "answers": {"medieval": "yes", "handcrafts": "yes", "small_cosy": "yes", "big_crowds": "no"},
+        "answers": {"medieval": "yes", "castle_setting": "yes", "small_cosy": "yes", "big_crowds": "no"},
         "home": {"lat": 52.52, "lon": 13.405}, "radius_km": 400, "limit": 5}}}
 
 

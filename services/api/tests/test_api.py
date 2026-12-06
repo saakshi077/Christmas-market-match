@@ -14,7 +14,8 @@ def test_health_and_ready():
 
 def test_cards():
     body = client.get("/cards").json()
-    assert len(body["cards"]) >= 20
+    assert 10 <= len(body["cards"]) <= 20
+    assert {c["kind"] for c in body["cards"]} <= {"taste", "vibe", "dealbreaker"}
     assert all(c["tag"] in body["tags"] for c in body["cards"])
 
 
@@ -29,7 +30,7 @@ def test_markets_list_and_detail():
 
 def test_match_returns_ranked_results():
     r = client.post("/match", json={
-        "answers": {"medieval": "yes", "handcrafts": "yes", "small_cosy": "yes", "big_crowds": "no"},
+        "answers": {"medieval": "yes", "castle_setting": "yes", "small_cosy": "yes", "big_crowds": "no"},
         "limit": 5})
     assert r.status_code == 200
     results = r.json()["results"]

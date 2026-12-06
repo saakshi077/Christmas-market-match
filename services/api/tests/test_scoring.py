@@ -2,13 +2,14 @@ import pytest
 
 from app.scoring import haversine_km, match_label, rank, score_market
 
-TAGS = {t: {"label": t.title()} for t in ("medieval", "handcrafts", "small_cosy", "big_crowds", "ice_skating")}
+TAGS = {t: {"label": t.title()} for t in ("medieval", "handcrafts", "small_cosy", "big_crowds", "ice_skating", "big_city")}
 CARDS = [
     {"tag": "medieval", "kind": "taste"},
     {"tag": "handcrafts", "kind": "taste"},
     {"tag": "small_cosy", "kind": "taste"},
     {"tag": "ice_skating", "kind": "taste"},
     {"tag": "big_crowds", "kind": "dealbreaker"},
+    {"tag": "big_city", "kind": "vibe"},
 ]
 
 
@@ -110,3 +111,23 @@ def test_match_labels(pct, label):
 def test_rank_default_limit_is_five():
     ms = [mk(str(i), medieval=True) for i in range(20)]
     assert len(rank(ms, {"medieval": "yes"}, CARDS, TAGS)) == 5
+
+
+def test_vibe_no_is_a_strong_penalty():
+    city = mk("city", medieval=True, big_city=True)
+    town = mk("town", medieval=True, big_city=False)
+    answers = {"medieval": "yes", "big_city": "no"}
+    assert score_market(town, answers, CARDS, TAGS).pct == 100
+    s = score_market(city, answers, CARDS, TAGS)
+    assert s.pct == 60 and s.warnings == ["Big_City"]
+
+
+def test_vibe_yes_counts_like_a_taste_card():
+    city = mk("city", big_city=True)
+    s = score_market(city, {"big_city": "yes"}, CARDS, TAGS)
+    assert s.pct == 100 and s.matched == ["Big_City"] and s.wishes_met == 1
+
+
+def test_vibe_no_does_not_penalise_unknown():
+    m = mk("a", medieval=True)  # big_city unknown
+    assert score_market(m, {"medieval": "yes", "big_city": "no"}, CARDS, TAGS).pct == 100

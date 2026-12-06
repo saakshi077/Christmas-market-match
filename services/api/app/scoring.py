@@ -5,6 +5,9 @@ Rules (same as the original browser version):
   * For each liked tag: market has it -> full credit, doesn't -> 0, unknown -> 30% credit.
   * Score = credit earned / credit possible.
   * Dealbreaker card answered "no": x0.6 if the market has it, x0.92 if unknown.
+  * Vibe card (big city, small & cosy, medieval, alternative): Yes/Maybe count like a taste card,
+    but "no" is penalised like a dealbreaker ("I don't want this kind of market"),
+    only when the market is confirmed to have that vibe.
   * Taste card answered "no" but market has it: x0.96 (small nudge).
   * Confidence = share of liked tags we actually have evidence for.
 """
@@ -55,12 +58,15 @@ def score_market(market: dict, answers: dict[str, str], cards: list[dict], tags:
         value = market["tags"].get(tag)  # True / False / None (= unknown)
         label = tags[tag]["label"]
 
-        if card["kind"] == "dealbreaker":
+        strong_no = card["kind"] == "dealbreaker" or (card["kind"] == "vibe" and answer == "no")
+        if strong_no:
             if answer == "no":
                 if value is True:
                     mult *= DEALBREAKER_HIT
                     s.warnings.append(label)
-                elif value is None:
+                elif value is None and card["kind"] == "dealbreaker":
+                    # unknown only counts for real dealbreakers (crowds, fees);
+                    # a market isn't "probably medieval" just because we lack data
                     mult *= DEALBREAKER_UNKNOWN
             continue
 
