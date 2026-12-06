@@ -99,7 +99,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-
       <button class="maybe" id="bRestart">Swipe again</button>
     </div>
     <div class="results" id="results"></div>
-    <div style="text-align:center;margin-top:16px"><button class="maybe" id="bMore" hidden>Show 5 more</button></div>
+    <div style="text-align:center;margin-top:16px"><button class="maybe" id="bMore" hidden>See all suggestions</button></div>
     <p class="note" id="dataNote"></p>
   </section>
 </div>
@@ -131,6 +131,13 @@ const G = {
 
 // --- state ---
 let cards = [];
+// Each round shows a random selection of cards; dealbreakers (crowds, entry fee) are always asked, at the end.
+const RANDOM_CARDS = 8;
+function pickCards(all){
+  const pool = all.filter(c => c.kind !== "dealbreaker"), always = all.filter(c => c.kind === "dealbreaker");
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  return [...pool.slice(0, RANDOM_CARDS), ...always];
+}
 let answers = {}, idx = 0, history = [];
 
 // --- matching algorithm (scores are computed, never invented) ---
@@ -143,8 +150,9 @@ function score(m){
   for (const c of cards){
     const a = answers[c.tag]; if (!a) continue;
     const v = m.tags[c.tag], label = TAX.tags[c.tag].label;
-    if (c.kind === "dealbreaker"){
-      if (a === "no"){ if (v === true){mult*=0.6; warn.push(label);} else if (v === undefined) mult*=0.92; }
+    // dealbreakers, and a "No" on a vibe card (big city, cosy, medieval, alternative), are strong penalties
+    if (c.kind === "dealbreaker" || (c.kind === "vibe" && a === "no")){
+      if (a === "no"){ if (v === true){mult*=0.6; warn.push(label);} else if (v === undefined && c.kind === "dealbreaker") mult*=0.92; }
       continue;
     }
     if (W[a] > 0){
@@ -160,7 +168,8 @@ function score(m){
 }
 // Plain-language label for a score (same thresholds as the API)
 const matchLabel = p => p >= 70 ? "Great match" : p >= 55 ? "Good match" : p >= 40 ? "Partial match" : "Weak match";
-const PAGE = 5;            // results shown at first, and added per "Show more"
+const PAGE = 5;            // results shown at first
+const MAX_RESULTS = 10;    // shown after "See all suggestions"
 let allRows = [], shown = PAGE;
 
 // --- deck rendering ---
@@ -173,7 +182,7 @@ function cardHTML(c, back){
 }
 function renderDeck(){
   $("prog").style.width = (idx/cards.length*100)+"%";
-  $("bSkip").hidden = Object.keys(answers).length < 8;
+  $("bSkip").hidden = Object.keys(answers).length < 5;
   if (idx >= cards.length){ showResults(); return; }
   $("stage").innerHTML = (cards[idx+1]?cardHTML(cards[idx+1],true):"") + cardHTML(cards[idx]);
   bindDrag($("top"));
@@ -211,9 +220,9 @@ async function getRows(home, radius){
   if (!API) return MARKETS.map(m => ({m, s: score(m), d: home ? km(home,[m.lat,m.lon]) : null}))
     .filter(r => r.d === null || r.d <= radius)
     .sort((a,b) => b.s.pct - a.s.pct || b.s.conf - a.s.conf || (a.d??0) - (b.d??0))
-    .slice(0, 20);
+    .slice(0, MAX_RESULTS);
   const r = await fetch(`${API}/match`, {method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({answers, home: home ? {lat: home[0], lon: home[1]} : null, radius_km: home ? radius : null, limit: 20})});
+    body: JSON.stringify({answers, home: home ? {lat: home[0], lon: home[1]} : null, radius_km: home ? radius : null, limit: MAX_RESULTS})});
   if (!r.ok) throw new Error(`API ${r.status}`);
   return (await r.json()).results.map(x => ({m: x.market, d: x.distance_km,
     s: {pct: x.score, conf: x.confidence, good: x.matched, unk: x.unknown, warn: x.warnings,
@@ -255,9 +264,9 @@ $("home").innerHTML = CITIES.map(c => `<option>${esc(c[0])}</option>`).join("");
 $("home").onchange = () => { $("radiusWrap").hidden = !$("home").selectedIndex; if (!$("resView").hidden) showResults(); };
 $("radius").oninput = () => { $("radiusVal").textContent = $("radius").value; if (!$("resView").hidden) showResults(); };
 $("bNo").onclick = () => answer("no"); $("bMaybe").onclick = () => answer("maybe"); $("bYes").onclick = () => answer("yes");
-$("bMore").onclick = () => { shown += PAGE; renderResults(+$("radius").value); };
+$("bMore").onclick = () => { shown = MAX_RESULTS; renderResults(+$("radius").value); };
 $("bUndo").onclick = undo; $("bSkip").onclick = showResults;
-$("bRestart").onclick = () => { answers = {}; idx = 0; history = []; $("resView").hidden = true; $("deckView").hidden = false; renderDeck(); };
+$("bRestart").onclick = () => { answers = {}; idx = 0; history = []; cards = pickCards(TAX.cards); $("resView").hidden = true; $("deckView").hidden = false; renderDeck(); };
 document.addEventListener("keydown", e => {
   if ($("deckView").hidden || e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
   if (e.key === "ArrowLeft") answer("no"); else if (e.key === "ArrowRight") answer("yes");
@@ -276,7 +285,7 @@ async function start(){
       return;
     }
   }
-  cards = TAX.cards;
+  cards = pickCards(TAX.cards);
   renderDeck();
 }
 start();

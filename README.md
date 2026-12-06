@@ -35,9 +35,9 @@ MarketMatch flips the question. Instead of picking a city first, you answer **"w
 
 ## Features
 
-- **Swipe on experiences, not markets:** 26 cards across five categories: *See, Eat & Drink, Buy, Do, Atmosphere*. Answer Yes, Maybe or No by button, swipe or arrow keys, with undo.
-- **Dealbreakers:** some cards (crowds, entry fees) work differently: saying "No" actively steers you away from markets that have them.
-- **Explained results:** your top 5 matches (more on request), each with a plain label ("Great match", "Good match"…), how many of your must-haves it has ("Has 5 of your 6 must-haves"), a confidence level and the reasons: ✓ confirmed, ? no evidence yet, ✕ something you said no to.
+- **Swipe on experiences, not markets:** 10 cards per round, picked at random from 16 (castles, forests, medieval markets, ice skating, cosy villages…), and the two dealbreaker questions are always asked. "Swipe again" gives a new mix. Answer Yes, Maybe or No by button, swipe or arrow keys, with undo.
+- **Strong "No" where it matters:** saying No to crowds or entry fees, or to the kind of market (big city, small & cosy, medieval, alternative), actively steers you away from markets that have it.
+- **Explained results:** your top 5 matches ("See all suggestions" shows 10), each with a plain label ("Great match", "Good match"…), how many of your must-haves it has ("Has 5 of your 6 must-haves"), a confidence level and the reasons: ✓ confirmed, ? no evidence yet, ✕ something you said no to.
 - **2026 information:** dates, opening hours, warnings (e.g. "sold out", "cash only") and a link to the official website.
 - **Distance filter:** pick a starting city and a radius to see only markets you can reach.
 - **Two ways to run it:** a standalone web page (hosted on GitHub Pages), or a multi-service version with a FastAPI backend and containers.
@@ -51,7 +51,8 @@ The score is **calculated by a transparent algorithm**, not guessed. The same ru
 | **Yes** (weight 1) | full credit | no credit | 30% credit |
 | **Maybe** (weight 0.5) | full credit | no credit | 30% credit |
 | **No** on a normal card | small nudge down (×0.96) | – | – |
-| **No** on a dealbreaker | strong penalty (×0.6) | – | small penalty (×0.92) |
+| **No** on a vibe card (big city, small & cosy, medieval, alternative) | strong penalty (×0.6) | – | – |
+| **No** on a dealbreaker (crowds, entry fee) | strong penalty (×0.6) | – | small penalty (×0.92) |
 
 **Score** = credit earned ÷ credit possible, times any penalties.
 **Confidence** = the share of the things you liked that we actually have evidence for.
@@ -64,6 +65,8 @@ The score is **calculated by a transparent algorithm**, not guessed. The same ru
 | 55–69 | Good match |
 | 40–54 | Partial match |
 | 0–39 | Weak match |
+
+**Why only 16 cards:** the first version had 26. Testing showed that cards like Glühwein or handmade crafts didn't help: almost every market has them, so they add the same points everywhere and make results look alike. Only experiences that separate markets get a card; all other tags stay in the data.
 
 **Why unknown isn't the same as "no":** a small village market with a sparse website shouldn't lose just because nobody wrote down that it has Glühwein. Missing information gets partial credit and lowers the confidence level instead.
 
@@ -83,7 +86,7 @@ Each market has:
 
 **How it was collected:** an automated pipeline first gathered candidates from public sources (Wikidata, Wikipedia, OpenStreetMap) and the markets' own websites. The final dataset was then researched and checked against 2026 sources (official sites, city tourism pages, event listings), because encyclopedia pages often describe past seasons. Tags are only set when a source supports them.
 
-`data/taxonomy.json` defines the 26 experience tags and the card for each one.
+`data/taxonomy.json` defines the 26 experience tags and the 16 swipe cards (each card is `taste`, `vibe` or `dealbreaker`).
 
 ## Architecture
 
@@ -168,7 +171,7 @@ Open **http://localhost:8000**, which redirects to the interactive API docs. Exa
 
 ```bash
 curl -X POST localhost:8000/match -H "Content-Type: application/json" -d '{
-  "answers": {"medieval": "yes", "handcrafts": "yes", "small_cosy": "yes", "big_crowds": "no"},
+  "answers": {"medieval": "yes", "castle_setting": "yes", "small_cosy": "yes", "big_crowds": "no"},
   "home": {"lat": 52.52, "lon": 13.405},
   "radius_km": 400,
   "limit": 5
@@ -209,7 +212,7 @@ The crawler respects robots.txt, waits between requests and needs no API keys. I
 
 ## Testing and CI/CD
 
-**35 tests** in `services/api/tests/`:
+**38 tests** in `services/api/tests/`:
 
 - **Scoring:** every rule from the tables above (partial credit, dealbreakers, labels, must-have counts, rounding, distance filter)
 - **API contract:** endpoints, status codes, input validation (unknown tags, bad answers and invalid coordinates are rejected with `422`)
