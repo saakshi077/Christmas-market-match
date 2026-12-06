@@ -55,7 +55,8 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-
 .res{background:var(--card);color:var(--ink);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px}
 .res h4{margin:0;font-size:19px}.res .sub{font-size:14px;color:#5b6b63}
 .res .label{font-family:"DM Serif Display",serif;font-size:24px;line-height:1.1;color:var(--berry2);text-align:right;white-space:nowrap}
-.res .top{font-size:12px;font-weight:700;color:#fff;background:var(--berry);border-radius:999px;padding:2px 10px;display:inline-block;float:right;margin-bottom:6px}
+.res .score{text-align:right}
+.res .top{font-size:12px;font-weight:700;color:#fff;background:var(--berry);border-radius:999px;padding:2px 10px;display:inline-block;margin-bottom:6px}
 .res .wish{font-size:14px;font-weight:600;color:#1d4a37;margin-top:4px}
 .res .conf{font-size:13px;color:#5b6b63;text-align:right;white-space:nowrap}
 .res .why{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -67,7 +68,8 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-
 .note{font-size:13px;color:var(--muted);margin-top:16px}
 .empty{background:var(--bg2);border:1px dashed var(--line);border-radius:16px;padding:24px;color:var(--muted)}
 [hidden]{display:none!important}
-@media(max-width:600px){.stage{height:400px}.res .label{font-size:20px}header{align-items:start}}
+@media(max-width:600px){.stage{height:400px}.res .label{font-size:20px}header{align-items:start}
+  .res{grid-template-columns:minmax(0,1fr)}.res .score{text-align:left;order:-1}.res .label,.res .conf{text-align:left}}
 @media(prefers-reduced-motion:reduce){.anim,.progress i{transition:none}}
 </style>
 </head>
@@ -247,7 +249,7 @@ function renderResults(radius){
         ${m.note?`<div class="warnline">${esc(m.note)}</div>`:""}
         ${m.status&&!/confirmed$/.test(m.status)?`<div class="sub">${esc(m.status)}</div>`:""}
         ${safeUrl(m.website)?`<a class="site" href="${esc(safeUrl(m.website))}" target="_blank" rel="noopener">Official website</a>`:""}</div>
-      <div>${i===0?`<div class="top">Top pick</div>`:""}<div class="label">${matchLabel(s.pct)}</div>
+      <div class="score">${i===0?`<div class="top">Top pick</div>`:""}<div class="label">${matchLabel(s.pct)}</div>
         <div class="conf">${s.pct}% · ${s.conf>=.75?"high":s.conf>=.4?"medium":"low"} confidence</div></div>
       <div class="bar"><i style="width:${s.pct}%"></i></div>
       <div class="why">${s.good.map(g=>`<span class="chip">✓ ${esc(g)}</span>`).join("")}
